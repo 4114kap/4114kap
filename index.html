@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>kap.sgrd</title>
+  <link rel="icon" type="image/png" href="https://cdn.discordapp.com/attachments/1382293647554514994/1401258934609903627/AfSK7Cbc5DrOAAAAAElFTkSuQmCC.png?ex=688f9f94&is=688e4e14&hm=1b4e9b53110a1c834228d1d08c102e710d5cdb41b83a86040a807e8e219b667f&">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap');
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #000;
+      font-family: 'Orbitron', sans-serif;
+      color: white;
+      overflow: hidden;
+      cursor: url('https://cdn.discordapp.com/attachments/1382293647554514994/1401316496520777849/cursor_1.cur?ex=688fd52f&is=688e83af&hm=2ad79317c7b4c65900134735c42fc5ec926ef32f350ad16906169b006bed01b9&'), auto;
+    }
+
+    .intro-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: #000;
+      color: #fff;
+      font-size: 38px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Orbitron', sans-serif;
+      z-index: 9999;
+      cursor: url('https://cdn.discordapp.com/attachments/1382293647554514994/1401316496520777849/cursor_1.cur?ex=688fd52f&is=688e83af&hm=2ad79317c7b4c65900134735c42fc5ec926ef32f350ad16906169b006bed01b9&'), auto;
+      transition: opacity 1s ease-in-out;
+    }
+
+    .intro-screen.hide {
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    .background-blur {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: url('https://cdn.discordapp.com/attachments/1382293647554514994/1401297235324698666/peor_del_barrio_1.png?ex=688fc33f&is=688e71bf&hm=5a058f18bc0b273134899ac9c30e57daae38fe19c91116a9e9da394b87811970&') no-repeat center center;
+      background-size: cover;
+      filter: blur(6px);
+      z-index: -1;
+    }
+
+    .container {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+
+    .container.show {
+      opacity: 1;
+    }
+
+    .avatar {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      object-fit: cover;
+      transition: transform 0.3s ease-in-out;
+      background: none;
+      border: none;
+    }
+
+    .avatar:hover {
+      transform: scale(1.05);
+    }
+       
+	  
+	  
+    .username {
+      margin-top: 16px;
+      font-size: 34px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      position: relative;
+      color: grey,white;
+      text-shadow: 0 0 5px grey, 0 0 10px white, 0 0 20px white;
+    }
+
+    .username::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -150%;
+      width: 300%;
+      height: 100%;
+      background: linear-gradient(
+        120deg,
+        transparent 0%,
+        rgba(128, 128, 128, 0.2) 50%,
+        transparent 100%
+      );
+      animation: wave-glow 6s linear infinite;
+    }
+
+    @keyframes wave-glow {
+      0% {
+        left: -150%;
+      }
+      100% {
+        left: 150%;
+      }
+    }
+
+    .link-list {
+      margin-top: 30px;
+      display: flex;
+      flex-direction: row;
+      gap: 8px;
+    }
+
+    .link-item {
+      background: #111;
+      padding: 10px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .link-item:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+      background-color: #1a1a1a;
+    }
+
+    .link-item img {
+      width: 24px;
+      height: 24px;
+      filter: none;
+    }
+
+    .gallery {
+      margin-top: 40px;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .gallery img {
+      width: 40px;
+      height: 40px;
+      object-fit: cover;
+      border-radius: 10px;
+      transition: transform 0.3s ease-in-out;
+    }
+
+    .gallery img:hover {
+      transform: scale(1);
+    }
+
+    .footer {
+      position: absolute;
+      bottom: 16px;
+      font-size: 13px;
+      opacity: 0.4;
+      color: #ccc;
+    }
+
+    .bullet {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      pointer-events: none;
+      z-index: 1;
+      animation: fall 5s linear forwards;
+    }
+
+    @keyframes fall {
+      0% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(100vh);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="intro-screen" onclick="enterSite()">
+    [ click anywhere bitch ]
+  </div>
+
+  <div class="background-blur"></div>
+
+  <audio id="bg-music" loop>
+    <source src="https://cdn.discordapp.com/attachments/1382293647554514994/1401311682478866514/NIO_-_DISCUSSION_OFFICIAL_LYRIC_VIDEO.mp3?ex=688fd0b4&is=688e7f34&hm=602e73482877d8b76ca12a1311de63c30f212346d047094796a174f16240bdbe" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <div class="container" id="main-content">
+    <img src="https://cdn.discordapp.com/attachments/1382233754172391434/1400884910180401202/hmm.jpg?ex=688f94bd&is=688e433d&hm=64b8e3c0b7d520b3c5da1e3577e0f76d5f4cd3b804f7c7c1ebdb5f312cff1931&" alt="Avatar" class="avatar" />
+    <div class="username">4114 kap</div>
+
+    <div class="link-list">
+      <a href="https://youtube.com/@kap4114" target="_blank" class="link-item">
+        <img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" alt="YouTube">
+      </a>
+      <a href="https://discord.gg/j2RKgDbpjE" target="_blank" class="link-item">
+        <img src="https://cdn-icons-png.flaticon.com/512/3670/3670157.png" alt="Discord">
+      </a>
+    </div>
+
+    <div class="gallery">
+      <img src="https://cdn.discordapp.com/attachments/1382293647554514994/1401258934609903627/AfSK7Cbc5DrOAAAAAElFTkSuQmCC.png?ex=688f9f94&is=688e4e14&hm=1b4e9b53110a1c834228d1d08c102e710d5cdb41b83a86040a807e8e219b667f&" alt="pic1">
+    </div>
+
+    <div class="footer">© 4114 kap</div>
+  </div>
+
+  <script>
+    function enterSite() {
+      document.querySelector('.intro-screen').classList.add('hide');
+      document.getElementById('main-content').classList.add('show');
+      const audio = document.getElementById('bg-music');
+      if (audio) audio.play().catch(() => {});
+    }
+
+    const bulletURL = "https://cdn.discordapp.com/attachments/1382293647554514994/1401323781003415673/h8lSoesNv3y5gAAAABJRU5ErkJggg.png?ex=688fdbf8&is=688e8a78&hm=ead431495faed7decb0cfb8a9ad5f7912034b7221d896be5f89d5b093cacf511&";
+
+    let lastBulletTime = 0;
+    document.addEventListener("mousemove", (e) => {
+      const now = Date.now();
+      if (now - lastBulletTime < 150) return;
+      lastBulletTime = now;
+
+      const bullet = document.createElement("img");
+      bullet.src = bulletURL;
+      bullet.classList.add("bullet");
+      bullet.style.left = `${e.clientX}px`;
+      bullet.style.top = `${e.clientY}px`;
+      document.body.appendChild(bullet);
+
+      setTimeout(() => {
+        bullet.remove();
+      }, 4000);
+    });
+  </script>
+</body>
+</html>
